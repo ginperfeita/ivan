@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Evasão Escolar</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Importando Chart.js para gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Importando Leaflet para mapas -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dashboard de Evasão Escolar</h1>
+    <p>Brasil > Nordeste > Maranhão > Paço do Lumiar</p>
+  </header>
+
+  <!-- KPIs -->
+  <section class="kpis">
+    <div class="card">
+      <h3>Taxa de Evasão (%)</h3>
+      <p id="kpi-taxa">7.4%</p>
+      <small>Comparado ao ano anterior: -0.8 p.p.</small>
+    </div>
+    <div class="card">
+      <h3>Alunos Evadidos</h3>
+      <p id="kpi-alunos">1245</p>
+      <small>Ano selecionado: 2024</small>
+    </div>
+    <div class="card">
+      <h3>Foco geográfico</h3>
+      <p>Paço do Lumiar, Maranhão</p>
+      <small>Região: Nordeste</small>
+    </div>
+  </section>
+
+  <!-- Gráficos -->
+  <section class="charts">
+    <div class="chart-container">
+      <h4>Evolução da taxa de evasão</h4>
+      <canvas id="lineChart"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4>Evasão por série</h4>
+      <canvas id="barChart"></canvas>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="chart-container">
+      <h4>Causas da evasão</h4>
+      <canvas id="pieChartCausas"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4>Perfil dos alunos evadidos</h4>
+      <canvas id="pieChartPerfil"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4>Mapa: Paço do Lumiar</h4>
+      <div id="map"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Obs: Este protótipo usa dados fictícios. Conecte CSV/JSON reais para análises.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
